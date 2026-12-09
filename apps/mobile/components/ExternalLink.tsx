@@ -1,7 +1,7 @@
 import { Link } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
-import React from "react";
 import { Platform } from "react-native";
+import type React from "react";
 import type { ExternalPathString } from "expo-router";
 
 export function ExternalLink(
