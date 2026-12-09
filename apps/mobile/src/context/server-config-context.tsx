@@ -1,4 +1,4 @@
-import React, {
+import {
   createContext,
   useCallback,
   useContext,
@@ -17,6 +17,7 @@ import {
   saveServers,
   setActiveServerUrl,
 } from "@/src/lib/server-config";
+import type React from "react";
 import type { ServerConfig } from "@/src/lib/server-config";
 
 interface ServerConfigContextValue {
