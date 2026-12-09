@@ -30,7 +30,7 @@ services:
   # PostgreSQL for local development
   db:
     profiles: ["dev", "dev-app"]
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     container_name: vamsa-dev-db
     environment:
       POSTGRES_USER: vamsa
@@ -85,7 +85,7 @@ services:
   # Ephemeral PostgreSQL for local E2E test runner (run-e2e.ts)
   test-db:
     profiles: ["test"]
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     container_name: vamsa-test-db
     environment:
       POSTGRES_USER: vamsa_test
@@ -103,7 +103,7 @@ services:
   # Full Docker-based E2E testing (CI and local docker:e2e)
   e2e-db:
     profiles: ["e2e"]
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     container_name: vamsa-e2e-db
     networks:
       - e2e
