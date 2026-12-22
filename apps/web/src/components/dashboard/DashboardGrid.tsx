@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useMemo } from "react";
-import { Responsive, WidthProvider } from "react-grid-layout/legacy";
+import { ResponsiveGridLayout, useContainerWidth } from "react-grid-layout";
 import { cn } from "@vamsa/ui";
 import { getWidget } from "./widget-registry";
 import type { Layout } from "react-grid-layout";
@@ -9,8 +9,6 @@ import type { WidgetConfig } from "./widgets/types";
 
 // Import react-grid-layout CSS
 import "react-grid-layout/css/styles.css";
-
-const ResponsiveGridLayout = WidthProvider(Responsive);
 
 // Layout is a readonly array of LayoutItems
 type LayoutItem = Layout extends ReadonlyArray<infer T> ? T : never;
@@ -60,6 +58,8 @@ export function DashboardGrid({
   className,
   isEditable = true,
 }: DashboardGridProps) {
+  const { width, containerRef } = useContainerWidth();
+
   // Convert widget configs to react-grid-layout format
   const layout = useMemo<Array<LayoutItem>>(
     () =>
@@ -106,8 +106,9 @@ export function DashboardGrid({
   );
 
   return (
-    <div className={cn("dashboard-grid", className)}>
+    <div ref={containerRef} className={cn("dashboard-grid", className)}>
       <ResponsiveGridLayout
+        width={width}
         className="layout"
         layouts={{
           lg: layout,
@@ -119,14 +120,9 @@ export function DashboardGrid({
         breakpoints={{ lg: 1200, md: 996, sm: 768, xs: 480, xxs: 0 }}
         cols={{ lg: 4, md: 4, sm: 2, xs: 1, xxs: 1 }}
         rowHeight={100}
-        isDraggable={isEditable}
-        isResizable={isEditable}
-        compactType="vertical"
-        preventCollision={false}
-        useCSSTransforms={true}
+        dragConfig={{ enabled: isEditable, handle: ".widget-drag-handle" }}
+        resizeConfig={{ enabled: isEditable, handles: ["se"] }}
         onLayoutChange={(layout: Layout) => handleLayoutChange(layout)}
-        draggableHandle=".widget-drag-handle"
-        resizeHandles={["se"]}
         margin={[16, 16]}
       >
         {widgets.map((widget) => {
