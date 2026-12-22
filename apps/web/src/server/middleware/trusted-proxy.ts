@@ -441,7 +441,7 @@ export function trustedProxyMiddleware() {
   return async (c: Context, next: () => Promise<void>) => {
     // Try to get real connection info from Hono (only works in Bun)
     try {
-      const { getConnInfo } = await import("hono/bun");
+      const { getConnInfo } = await import("@hono/bun");
       const info = getConnInfo(c);
       if (info?.remote?.address) {
         const remoteAddr = info.remote.address;

@@ -38,7 +38,7 @@ overrides:
   # 'shouldInlineParams'"), which breaks typecheck in packages/lib.
   better-sqlite3: "catalog:"
   drizzle-orm: "0.45.4"
-  hono: ">=4.12.3"
+  hono: "^5.0.5"
   lodash: ">=4.17.23"
   playwright-core: "1.66.1"
   react: "19.3.1"
