@@ -1,5 +1,10 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { initTrustedProxies, resolveClientIP } from "./trusted-proxy";
+import { Hono } from "hono";
+import {
+  initTrustedProxies,
+  resolveClientIP,
+  trustedProxyMiddleware,
+} from "./trusted-proxy";
 
 describe("Trusted Proxy Module", () => {
   beforeEach(() => {
@@ -458,6 +463,34 @@ describe("Trusted Proxy Module", () => {
       // All IPs in X-Forwarded-For are trusted (both are docker)
       // No untrusted IP found in the header, so we fall back to remoteAddr
       expect(result).toBe("172.17.0.2");
+    });
+  });
+
+  // The middleware swallows import errors and falls back to "unknown", so a
+  // missing Bun adapter would silently put every client in one rate-limit bucket.
+  describe("trustedProxyMiddleware", () => {
+    const clientIP = async (address: string, headers?: HeadersInit) => {
+      initTrustedProxies();
+      const app = new Hono();
+      app.use("*", trustedProxyMiddleware());
+      app.get("/", (c) => c.text(c.req.header("x-vamsa-client-ip") ?? ""));
+      const server = {
+        requestIP: () => ({ address, family: "IPv4", port: 1234 }),
+      };
+      const res = await app.request("/", { headers }, server);
+      return res.text();
+    };
+
+    it("uses the socket address from the Bun server", async () => {
+      expect(await clientIP("203.0.113.9")).toBe("203.0.113.9");
+    });
+
+    it("uses X-Forwarded-For only behind a trusted proxy", async () => {
+      const headers = { "x-forwarded-for": "198.51.100.7" };
+      expect(await clientIP("203.0.113.9", headers)).toBe("203.0.113.9");
+
+      process.env.TRUSTED_PROXIES = "docker";
+      expect(await clientIP("172.17.0.2", headers)).toBe("198.51.100.7");
     });
   });
 });

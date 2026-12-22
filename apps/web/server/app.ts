@@ -419,7 +419,10 @@ Disallow: /
   // pre-defined metric names and numeric values, so there is no data risk.
   app.post("/api/v1/vitals", async (c) => {
     try {
-      const body = await c.req.json();
+      const body = await c.req.json<{
+        metrics?: unknown;
+        url?: unknown;
+      } | null>();
 
       if (!body?.metrics || !Array.isArray(body.metrics)) {
         return c.json({ error: "Invalid payload" }, 400);
