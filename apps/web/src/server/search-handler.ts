@@ -325,11 +325,9 @@ export async function searchPeopleHandler(
         lastName: r.item.lastName,
         maidenName: r.item.maidenName,
         photoUrl: r.item.photoUrl,
-        dateOfBirth: r.item.dateOfBirth
-          ? new Date(r.item.dateOfBirth as string | number)
-          : null,
+        dateOfBirth: r.item.dateOfBirth ? new Date(r.item.dateOfBirth) : null,
         dateOfPassing: r.item.dateOfPassing
-          ? new Date(r.item.dateOfPassing as string | number)
+          ? new Date(r.item.dateOfPassing)
           : null,
         isLiving: r.item.isLiving,
       },
