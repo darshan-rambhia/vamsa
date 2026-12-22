@@ -49,7 +49,7 @@ function server(opts: ServerOpts): FetchMock {
         return json(deviceCode);
       case "/api/auth/device/token": {
         const next = opts.polls[Math.min(poll++, opts.polls.length - 1)];
-        return typeof next === "function" ? next() : (next.clone() as Response);
+        return typeof next === "function" ? next() : next.clone();
       }
       case "/api/v1/auth/me":
         return json({
